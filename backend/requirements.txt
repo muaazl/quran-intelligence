@@ -1,0 +1,8 @@
+fastapi==0.109.2
+uvicorn==0.27.1
+sentence-transformers==2.5.1
+faiss-cpu==1.13.2
+pandas==2.2.0
+numpy==1.26.4
+tqdm==4.66.2
+requests==2.31.0
