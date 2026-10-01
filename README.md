@@ -4,6 +4,10 @@ Quran Intelligence is a modern, semantic search platform for exploring the Quran
 
 ---
 
+https://github.com/user-attachments/assets/a01c12ba-2522-4c08-bb70-da56621eb8d5
+
+---
+
 ## Features
 
 - **Semantic Search**: Powered by `bge-m3` and FAISS for instant, context-aware verse retrieval.
