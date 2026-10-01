@@ -2,13 +2,15 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
+import { lazy, Suspense } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
-import Search from './pages/Search';
-import AyahDetail from './pages/AyahDetail';
-import Topics from './pages/Topics';
-import TopicDetail from './pages/TopicDetail';
-import Analytics from './pages/Analytics';
+
+const Search = lazy(() => import('./pages/Search'));
+const AyahDetail = lazy(() => import('./pages/AyahDetail'));
+const Topics = lazy(() => import('./pages/Topics'));
+const TopicDetail = lazy(() => import('./pages/TopicDetail'));
+const Analytics = lazy(() => import('./pages/Analytics'));
 
 // Dummy page components for Phase 3 (We will build these out in Phase 4)
 const Home = () => (
@@ -51,15 +53,17 @@ export default function App() {
           >
             <Navbar />
             <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/search" element={<Search />} />
-                <Route path="/topics" element={<Topics />} />
-                <Route path="/topic/:topic_id" element={<TopicDetail />} />
-                <Route path="/analytics" element={<Analytics />} />
-                <Route path="/ayah/:surah_id/:ayah_number" element={<AyahDetail />} />
-                <Route path="/analytics" element={<Analytics />} />
-              </Routes>
+              <Suspense fallback={<LoadingScreen />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/search" element={<Search />} />
+                  <Route path="/topics" element={<Topics />} />
+                  <Route path="/topic/:topic_id" element={<TopicDetail />} />
+                  <Route path="/analytics" element={<Analytics />} />
+                  <Route path="/ayah/:surah_id/:ayah_number" element={<AyahDetail />} />
+                  <Route path="/analytics" element={<Analytics />} />
+                </Routes>
+              </Suspense>
             </main>
           </motion.div>
         )}
