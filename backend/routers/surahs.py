@@ -8,7 +8,7 @@ router = APIRouter(prefix="/api/surahs", tags=["surahs"])
 
 @router.get("", response_model=dict)
 async def get_all_surahs():
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         async with conn.execute(
             "SELECT id, name, english_name, revelation_type, total_ayahs FROM surahs ORDER BY id"
         ) as cursor:
@@ -18,7 +18,7 @@ async def get_all_surahs():
 
 @router.get("/{surah_id}", response_model=SurahDetailResponse)
 async def get_surah(surah_id: int):
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         async with conn.execute(
             "SELECT * FROM surahs WHERE id = ?", (surah_id,)
         ) as cursor:

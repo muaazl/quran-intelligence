@@ -11,7 +11,7 @@ router = APIRouter(prefix="/api/analytics", tags=["analytics"])
 
 @router.get("/stats", response_model=AnalyticsResponse)
 async def get_analytics():
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         async with conn.execute("SELECT translation_text FROM ayahs") as cursor:
             all_ayahs = await cursor.fetchall()
 

@@ -8,7 +8,7 @@ router = APIRouter(prefix="/api/ayahs", tags=["ayahs"])
 
 @router.get("/{surah_id}/{ayah_number}", response_model=AyahContextResponse)
 async def get_ayah_with_context(surah_id: int, ayah_number: int):
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         async with conn.execute(
             "SELECT * FROM ayahs WHERE surah_id = ? AND ayah_number = ?",
             (surah_id, ayah_number),

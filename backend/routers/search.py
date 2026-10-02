@@ -13,7 +13,7 @@ async def search_quran(q: str = Query(..., min_length=2), limit: int = 10):
     distances, indices = ai_service.search_similar(q, limit)
 
     results = []
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         for rank, idx in enumerate(indices[0]):
             metadata = ai_service.get_metadata(idx)
             if metadata is None:
@@ -59,7 +59,7 @@ async def get_similar_ayahs(surah_id: int, ayah_number: int, limit: int = 5):
     distances, indices = faiss_index.search(vector, limit + 1)
 
     results = []
-    async with await get_db_connection_async() as conn:
+    async with get_db_connection_async() as conn:
         for rank, idx in enumerate(indices[0]):
             if idx == faiss_idx or idx == -1:
                 continue
